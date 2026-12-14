@@ -1,0 +1,56 @@
+name: USRF pinned four-repository validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 8c008c6a83386e37cc43756c1ad220841fe71260
+          path: _engines/BHRuler
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: 7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98
+          path: _engines/VIG-Framework
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHCodex
+          ref: 9433033c8ab58635dd6d908ffd4986b1c6eee2da
+          path: _engines/BHCodex
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,ui]' -e './_engines/BHRuler[dev,ui]' -e './_engines/VIG-Framework[dev,ui]' -e './_engines/BHCodex[dev,ui]'
+      - run: |
+          python -c "from usrf.provenance import load_lock,verify; print(verify(load_lock(),'_engines'))"
+          mkdir -p evidence
+          set -o pipefail
+          python -m pytest -q | tee evidence/usrf-tests.txt
+          (cd _engines/BHRuler && python -m pytest -q) | tee evidence/BHRuler-tests.txt
+          (cd _engines/VIG-Framework && python -m pytest -q) | tee evidence/VIG-Framework-tests.txt
+          (cd _engines/BHCodex && python -m pytest -q) | tee evidence/BHCodex-tests.txt
+          python -m usrf.validate --output evidence --engine-root _engines
+          (cd evidence && sha256sum *.csv *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: usrf-validation-evidence
+          path: evidence/

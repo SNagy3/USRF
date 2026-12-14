@@ -1,0 +1,3 @@
+bhruler-research[dev,ui] @ git+https://github.com/SNagy3/BHRuler.git@8c008c6a83386e37cc43756c1ad220841fe71260
+vig-research[dev,ui] @ git+https://github.com/SNagy3/VIG-Framework.git@7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98
+bhcodex-research[dev,ui] @ git+https://github.com/SNagy3/BHCodex.git@9433033c8ab58635dd6d908ffd4986b1c6eee2da

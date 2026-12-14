@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usrf-research"
+version = "0.1.0b1"
+description = "Pinned integration layer for the Unified Spacetime Research Framework"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2", "matplotlib>=3.7"]
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+ui = ["streamlit>=1.35"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
