@@ -7,9 +7,9 @@ USRF is the integration layer for [BHRuler](https://github.com/SNagy3/BHRuler), 
 
 | Engine | Role | Exact development source |
 |---|---|---|
-| BHRuler | Exterior dynamics and optics | [`8c008c6a8338`](https://github.com/SNagy3/BHRuler/commit/997589fe171068140d51f0e2f91acd510469f7be) |
-| VIG-Framework | Interior geometry and conditional inverse | [`7ab830ae6e10`](https://github.com/SNagy3/VIG-Framework/commit/2249408f5ae2f014c04cbee628966b2140845b94) |
-| BHCodex | Geometric identifiability and inference | [`9433033c8ab5`](https://github.com/SNagy3/BHCodex/commit/011640889fb028929ab1367a486a0166ad443804) |
+| BHRuler | Exterior dynamics and optics | [`8c008c6a8338`](https://github.com/SNagy3/BHRuler/commit/7476ba13847b4835f6a93440d9d94c9fa4e79f41) |
+| VIG-Framework | Interior geometry and conditional inverse | [`7ab830ae6e10`](https://github.com/SNagy3/VIG-Framework/commit/83722eab6aec853b4a60f9f10478dd3b2d24c9ca) |
+| BHCodex | Geometric identifiability and inference | [`9433033c8ab5`](https://github.com/SNagy3/BHCodex/commit/3955b1f4eaac12cb6ddbdf9af0843384d5f173b5) |
 
 ## Quick start
 Python 3.10+ and Git required. Use an isolated virtual environment. The requirements file pins engine commits, not all transitive dependencies.
