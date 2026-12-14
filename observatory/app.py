@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 st.set_page_config(page_title="USRF Beta.1",layout="wide")
 st.title("Unified Spacetime Observatory")
 st.caption("Beta.1 development | Computed geometry and synthetic inference, not astronomical measurements.")
-panel=st.sidebar.radio("Laboratory",["Exterior","Optics","Interior","Inverse","Identifiability","Evidence","Catalog","Review"])
+panel=st.sidebar.radio("Laboratory",["Exterior","Optics","Interior","Inverse","Identifiability","Evidence","Catalog","Review","Comparison","Emission","3D geometry","Nuisance inference","NEC certificate","Infall transfer","Observable design"])
 model=st.sidebar.selectbox("Metric",list(CAPS))
 u=0. if CAPS[model]==0 else st.sidebar.slider("Deformation fraction",0.,.95,.5)*CAPS[model]
 if panel=="Exterior":
@@ -70,5 +70,55 @@ elif panel=="Catalog":
     st.caption("Versioned published estimates, not consensus or model-independent measurements.")
     st.dataframe(pd.read_csv(ROOT/"catalog/mass_estimates.csv"))
     st.dataframe(pd.read_csv(ROOT/"catalog/constraints.csv"))
+    st.dataframe(pd.read_csv(ROOT/"catalog/emission.csv"))
+elif panel=="Comparison":
+    from usrf.experiments import comparison_table,record
+    selected=st.multiselect("Metrics",list(CAPS),default=list(CAPS))
+    fraction=st.slider("Deformation fraction for comparison",0.,.95,.5)
+    if st.button("Compare selected metrics") and selected:
+        rows=[(m,fraction*CAPS[m]) for m in selected]
+        df=comparison_table(rows);st.dataframe(df)
+        st.download_button("Export comparison CSV",df.to_csv(index=False),"comparison.csv")
+        import json
+        st.download_button("Export experiment manifest",json.dumps(record({"models":rows},ROOT/"engine-lock.json"),indent=2),"experiment.json")
+elif panel=="Emission":
+    from bhruler3.transfer import image
+    st.caption("Static supported grey shell. Arbitrary units; not an accretion or EHT image.")
+    opacity=st.slider("Grey opacity",0.,.2,.02)
+    if st.button("Generate toy image"):
+        x,raw,out=image(model,u,n=31,opacity=opacity)
+        fig,ax=plt.subplots();ax.imshow(out,origin="lower",extent=[x[0],x[-1],x[0],x[-1]],cmap="magma");ax.set(xlabel="Impact x / M",ylabel="Impact y / M");st.pyplot(fig);plt.close(fig)
+        st.download_button("Export image grid CSV",pd.DataFrame(out).to_csv(index=False),"toy_image.csv")
+elif panel=="3D geometry":
+    from usrf.experiments import embedding
+    st.caption("Schwarzschild constant-time equatorial spatial exterior embedding only; not a physical view of a black hole.")
+    x,y,z=embedding();fig=plt.figure();ax=fig.add_subplot(projection="3d");ax.plot_surface(x,y,z,cmap="viridis");st.pyplot(fig);plt.close(fig)
+elif panel=="Nuisance inference":
+    from bhcodex.nuisance import marginal
+    st.caption("Synthetic benchmark: Gaussian log mass/distance priors and uniform radius/deformation grid.")
+    if st.button("Compute marginalized posterior"):
+        y=log_signature(model,[math.log(10),u*u],8,1000)
+        p=marginal(model,y,np.eye(4)*.01**2,n=21,rn=15)
+        df=pd.DataFrame(dict(q=p["theta"][:,0],R=p["theta"][:,1],weight=p["weights"]))
+        st.dataframe(df);st.download_button("Export posterior CSV",df.to_csv(index=False),"posterior.csv")
+elif panel=="NEC certificate":
+    from vig.nec_certificate import certify
+    st.caption("Outward-rounded bounds for the explicit singular charged reference; not a regular-center or matter-action result.")
+    if st.button("Verify closed parameter interval"):st.json(certify())
+elif panel=="Infall transfer":
+    from bhruler3.infall import transfer_infall,thin_reference
+    from bhruler3.transfer import transfer
+    st.caption("Prescribed grey-shell emissivity; radial free-fall test emitters, not a self-consistent gas.")
+    if st.button("Compare static and free-fall"):
+        d=pd.DataFrame([dict(b=b,infall=transfer_infall(model,u,b,opacity=0)["intensity"],static=transfer(model,u,b,opacity=0)["intensity"]) for b in [3.,4.,6.,8.]])
+        st.line_chart(d.set_index("b"));st.dataframe(d)
+        st.download_button("Export transfer CSV",d.to_csv(index=False),"transfer.csv")
+elif panel=="Observable design":
+    from bhcodex.robust_information import design
+    st.caption("Local Gaussian deformation information, synthetic covariance and varied nuisance priors.")
+    if model!="schwarzschild" and st.button("Evaluate observable pairs"):
+        a=pd.DataFrame(design(model,.01**2*.35**abs(np.arange(4)[:,None]-np.arange(4))))
+        s=a.groupby("subset").information_nats.agg(["min","median","max"]).reset_index()
+        st.dataframe(s);st.download_button("Export design CSV",s.to_csv(index=False),"design.csv")
 elif panel=="Review":
     st.markdown((ROOT/"docs/REVIEW.md").read_text(encoding="utf-8"))

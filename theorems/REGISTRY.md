@@ -9,3 +9,6 @@
 | T06 | Strict local NEC margins can survive sufficiently small smooth equivalence perturbations; no global completion established | [VIG](https://github.com/SNagy3/VIG-Framework/blob/7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98/docs/USRF_BETA_SCOPE.md) |
 | T07 | Conditional cumulative radius stability and regularity-dependent density estimate | [VIG](https://github.com/SNagy3/VIG-Framework/blob/7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98/docs/USRF_BETA_SCOPE.md) |
 All entries are author-internal results or standard mathematical identities, not independent peer-reviewed claims of novelty. See the cited proofs for exact hypotheses.
+
+| T08 | Explicit singular charged NEC-equivalent family on r>0 with finite certified amplitude interval; no matter action or regular-center claim | [VIG certificate](https://github.com/SNagy3/VIG-Framework/blob/2f9a5535b396dd999e4300e4b396e5000da9eb2f/docs/NEC_INTERVAL_CERTIFICATE.md) |
+T06 describes the historical local result; T08 is the subsequent stronger construction. See the consolidated manuscript for proofs and qualifications.
