@@ -20,19 +20,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHRuler
-          ref: 7476ba13847b4835f6a93440d9d94c9fa4e79f41
+          ref: 15a122718f2bbc53f8bf9a7865d411907dfd257f
           path: _engines/BHRuler
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/VIG-Framework
-          ref: 83722eab6aec853b4a60f9f10478dd3b2d24c9ca
+          ref: 2f9a5535b396dd999e4300e4b396e5000da9eb2f
           path: _engines/VIG-Framework
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHCodex
-          ref: 3955b1f4eaac12cb6ddbdf9af0843384d5f173b5
+          ref: 481cddb8cc6a99190630e015bf6b748c9549da41
           path: _engines/BHCodex
           persist-credentials: false
       - uses: actions/setup-python@v5

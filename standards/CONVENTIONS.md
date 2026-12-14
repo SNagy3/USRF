@@ -5,4 +5,4 @@
 - Normalize Killing time at infinity; declare branch, endpoints and momentum deficit. Theoretical interior descriptors are not observed quantities.
 - Model parameter u/M has model-specific meaning; null spin is unknown, never zero. Signed Kerr spin is relative to the orbital direction.
 - Data provenance distinguishes published estimates, assumptions, computed geometry and synthetic predictions. Never infer a measured quantity from a simulated one.
-- Exact dependency commits are authoritative. Engine packaging labels still match earlier prereleases. The lock is a source lock, not a complete transitive dependency lock.
+- Exact dependency commits are authoritative. Engine package versions now match the coordinated pre-release tags. The lock is a source lock, not a complete transitive dependency lock.
