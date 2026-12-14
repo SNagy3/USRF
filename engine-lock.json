@@ -6,25 +6,22 @@
       "name": "BHRuler",
       "package": "bhruler-research",
       "module": "bhruler3",
-      "sha": "8c008c6a83386e37cc43756c1ad220841fe71260",
-      "baseline": "v3.0.0-alpha.1",
-      "workflow": 49325717678
+      "sha": "997589fe171068140d51f0e2f91acd510469f7be",
+      "baseline": "v3.0.0-alpha.1"
     },
     {
       "name": "VIG-Framework",
       "package": "vig-research",
       "module": "vig",
-      "sha": "7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98",
-      "baseline": "v2.0.0-alpha.4",
-      "workflow": 49325970389
+      "sha": "2249408f5ae2f014c04cbee628966b2140845b94",
+      "baseline": "v2.0.0-alpha.4"
     },
     {
       "name": "BHCodex",
       "package": "bhcodex-research",
       "module": "bhcodex",
-      "sha": "9433033c8ab58635dd6d908ffd4986b1c6eee2da",
-      "baseline": "v2.0.0-rc.5",
-      "workflow": 49326925487
+      "sha": "011640889fb028929ab1367a486a0166ad443804",
+      "baseline": "v2.0.0-rc.5"
     }
   ]
 }

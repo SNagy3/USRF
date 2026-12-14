@@ -7,9 +7,9 @@ USRF is the integration layer for [BHRuler](https://github.com/SNagy3/BHRuler), 
 
 | Engine | Role | Exact development source |
 |---|---|---|
-| BHRuler | Exterior dynamics and optics | [`8c008c6a8338`](https://github.com/SNagy3/BHRuler/commit/8c008c6a83386e37cc43756c1ad220841fe71260) |
-| VIG-Framework | Interior geometry and conditional inverse | [`7ab830ae6e10`](https://github.com/SNagy3/VIG-Framework/commit/7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98) |
-| BHCodex | Geometric identifiability and inference | [`9433033c8ab5`](https://github.com/SNagy3/BHCodex/commit/9433033c8ab58635dd6d908ffd4986b1c6eee2da) |
+| BHRuler | Exterior dynamics and optics | [`8c008c6a8338`](https://github.com/SNagy3/BHRuler/commit/997589fe171068140d51f0e2f91acd510469f7be) |
+| VIG-Framework | Interior geometry and conditional inverse | [`7ab830ae6e10`](https://github.com/SNagy3/VIG-Framework/commit/2249408f5ae2f014c04cbee628966b2140845b94) |
+| BHCodex | Geometric identifiability and inference | [`9433033c8ab5`](https://github.com/SNagy3/BHCodex/commit/011640889fb028929ab1367a486a0166ad443804) |
 
 ## Quick start
 Python 3.10+ and Git required. Use an isolated virtual environment. The requirements file pins engine commits, not all transitive dependencies.
@@ -32,3 +32,5 @@ Engine pins: [engine-lock.json](engine-lock.json). CI installs exact checkouts, 
 See [standards](standards/CONVENTIONS.md), [theorem registry](theorems/REGISTRY.md), [master scope](docs/MASTER_SCOPE.md), [review gates](docs/REVIEW.md) and [working manuscript](paper/Spacetime_Identifiability_Theory.md). Existing engine releases are unchanged.
 
 MIT software license; upstream articles, datasets and citations retain their own terms. Cite the exact upstream commits and published source estimates used in any analysis.
+
+Research atlas branch adds toy emission, nuisance marginalization, exact-version Linux constraints and exportable comparison records. For the verified environment use Python 3.12 on Linux and add `-c constraints-py312-linux.txt` to install commands. This is not a hash-locked distribution. See docs/BETA1_ATLAS_SCOPE.md.

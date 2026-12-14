@@ -1,7 +1,7 @@
 name: USRF pinned four-repository validation
 on:
   push:
-    branches: [main]
+    branches: [main, 'research/beta1-atlas']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -20,25 +20,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHRuler
-          ref: 8c008c6a83386e37cc43756c1ad220841fe71260
+          ref: 997589fe171068140d51f0e2f91acd510469f7be
           path: _engines/BHRuler
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/VIG-Framework
-          ref: 7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98
+          ref: 2249408f5ae2f014c04cbee628966b2140845b94
           path: _engines/VIG-Framework
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHCodex
-          ref: 9433033c8ab58635dd6d908ffd4986b1c6eee2da
+          ref: 011640889fb028929ab1367a486a0166ad443804
           path: _engines/BHCodex
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[dev,ui]' -e './_engines/BHRuler[dev,ui]' -e './_engines/VIG-Framework[dev,ui]' -e './_engines/BHCodex[dev,ui]'
+      - run: python -m pip install -c constraints-py312-linux.txt -e '.[dev,ui]' -e './_engines/BHRuler[dev,ui]' -e './_engines/VIG-Framework[dev,ui]' -e './_engines/BHCodex[dev,ui]'
       - run: |
           python -c "from usrf.provenance import load_lock,verify; print(verify(load_lock(),'_engines'))"
           mkdir -p evidence
@@ -48,7 +48,9 @@ jobs:
           (cd _engines/VIG-Framework && python -m pytest -q) | tee evidence/VIG-Framework-tests.txt
           (cd _engines/BHCodex && python -m pytest -q) | tee evidence/BHCodex-tests.txt
           python -m usrf.validate --output evidence --engine-root _engines
-          (cd evidence && sha256sum *.csv *.json *.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+          python -m usrf.atlas --output evidence/atlas --engine-root _engines
+          python -m pip check
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
